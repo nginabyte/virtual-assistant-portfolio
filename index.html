@@ -510,19 +510,354 @@ footer {
 
         <div class="projects-grid">
 
-            <div class="project-card">
-                <div class="photo-placeholder project-image">
-                    <strong>Project Screenshot 01</strong>
-                    <span>Add your email management screenshot</span>
-                </div>
-                <h3>Email Management System</h3>
-                <p>
-                    Organized a simulated business inbox
-                    using Gmail labels, email categories
-                    and professional response templates.
-                </p>
-                <span class="project-tag">GMAIL · EMAIL MANAGEMENT</span>
-            </div>
+           
+<div class="project-card">
+
+    <!-- EMAIL SCREENSHOT SLIDER -->
+    <div class="email-slider" id="emailSlider">
+
+        <div class="email-slides">
+            <img src="images/email-screenshot-1.png"
+                 class="email-slide active"
+                 alt="Email management screenshot 1">
+
+            <img src="images/email-screenshot-2.png"
+                 class="email-slide"
+                 alt="Email management screenshot 2">
+
+            <img src="images/email-screenshot-3.png"
+                 class="email-slide"
+                 alt="Email management screenshot 3">
+        </div>
+
+        <!-- Previous and next arrows -->
+        <button class="email-arrow email-prev"
+                onclick="emailChangeSlide(-1)">&#10094;</button>
+
+        <button class="email-arrow email-next"
+                onclick="emailChangeSlide(1)">&#10095;</button>
+
+        <!-- Zoom controls -->
+        <div class="email-zoom-controls">
+            <button onclick="emailZoom(1.25)">+</button>
+            <button onclick="emailZoom(0.8)">−</button>
+            <button onclick="emailResetZoom()">Reset</button>
+            <button onclick="emailFullscreen()">⛶</button>
+        </div>
+
+        <!-- Slide indicators -->
+        <div class="email-dots">
+            <button class="email-dot active"
+                    onclick="emailShowSlide(0)"></button>
+            <button class="email-dot"
+                    onclick="emailShowSlide(1)"></button>
+            <button class="email-dot"
+                    onclick="emailShowSlide(2)"></button>
+        </div>
+
+    </div>
+
+    <!-- PROJECT INFORMATION -->
+    <h3>Email Management System</h3>
+
+    <p>
+        Organized a simulated business inbox
+        using Gmail labels, email categories
+        and professional response templates.
+    </p>
+
+    <span class="project-tag">
+        GMAIL · EMAIL MANAGEMENT
+    </span>
+
+</div>
+
+
+<!-- FULLSCREEN VIEWER -->
+<div class="email-lightbox" id="emailLightbox">
+    <button class="email-close"
+            onclick="emailCloseFullscreen()">×</button>
+
+    <img id="emailFullImage" src="" alt="Full-size email screenshot">
+</div>
+
+
+<style>
+
+/* SLIDER AREA */
+.email-slider {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #eee7df;
+    overflow: hidden;
+    border: 1px solid #d7c7b6;
+    touch-action: pan-y;
+}
+
+.email-slides {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.email-slide {
+    display: none;
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    transform: translate(0px, 0px) scale(1);
+}
+
+.email-slide.active {
+    display: block;
+}
+
+/* SLIDER ARROWS */
+.email-arrow {
+    position: absolute;
+    top: 43%;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.9);
+    color: #806d5c;
+    font-size: 17px;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.email-prev {
+    left: 10px;
+}
+
+.email-next {
+    right: 10px;
+}
+
+.email-arrow:hover {
+    background: #159eaa;
+    color: white;
+}
+
+/* ZOOM BUTTONS */
+.email-zoom-controls {
+    position: absolute;
+    bottom: 28px;
+    right: 10px;
+    display: flex;
+    gap: 5px;
+    z-index: 4;
+}
+
+.email-zoom-controls button {
+    border: none;
+    background: rgba(255,255,255,0.95);
+    color: #173653;
+    border-radius: 5px;
+    padding: 5px 9px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.email-zoom-controls button:hover {
+    background: #159eaa;
+    color: white;
+}
+
+/* DOTS */
+.email-dots {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 4;
+}
+
+.email-dot {
+    width: 8px;
+    height: 8px;
+    border: none;
+    border-radius: 50%;
+    background: #c5b8aa;
+    cursor: pointer;
+}
+
+.email-dot.active {
+    background: #159eaa;
+    transform: scale(1.2);
+}
+
+/* FULLSCREEN */
+.email-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(10,20,35,0.96);
+    justify-content: center;
+    align-items: center;
+}
+
+.email-lightbox.open {
+    display: flex;
+}
+
+.email-lightbox img {
+    max-width: 94%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.email-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+</style>
+
+
+<script>
+
+let emailCurrentSlide = 0;
+let emailScale = 1;
+let emailX = 0;
+let emailY = 0;
+let emailStartX = 0;
+let emailStartY = 0;
+let emailPointerStartX = 0;
+let emailDragging = false;
+
+const emailSlider = document.getElementById("emailSlider");
+const emailImages = document.querySelectorAll(".email-slide");
+const emailDots = document.querySelectorAll(".email-dot");
+
+function emailUpdateImage() {
+    const img = emailImages[emailCurrentSlide];
+
+    img.style.transform =
+        `translate(${emailX}px, ${emailY}px) scale(${emailScale})`;
+
+    img.style.cursor = emailScale > 1 ? "grab" : "default";
+}
+
+function emailResetZoom() {
+    emailScale = 1;
+    emailX = 0;
+    emailY = 0;
+    emailUpdateImage();
+}
+
+function emailShowSlide(index) {
+    emailCurrentSlide =
+        (index + emailImages.length) % emailImages.length;
+
+    emailImages.forEach((img, i) => {
+        img.classList.toggle("active", i === emailCurrentSlide);
+    });
+
+    emailDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === emailCurrentSlide);
+    });
+
+    emailResetZoom();
+}
+
+function emailChangeSlide(direction) {
+    emailShowSlide(emailCurrentSlide + direction);
+}
+
+function emailZoom(amount) {
+    emailScale = Math.min(4, Math.max(1, emailScale * amount));
+
+    if (emailScale === 1) {
+        emailX = 0;
+        emailY = 0;
+    }
+
+    emailUpdateImage();
+}
+
+/* MOUSE WHEEL ZOOM */
+emailSlider.addEventListener("wheel", function(event) {
+    event.preventDefault();
+    emailZoom(event.deltaY < 0 ? 1.1 : 0.9);
+}, { passive: false });
+
+/* SWIPING AND DRAGGING */
+emailSlider.addEventListener("pointerdown", function(event) {
+    emailPointerStartX = event.clientX;
+    emailStartX = event.clientX - emailX;
+    emailStartY = event.clientY - emailY;
+    emailDragging = true;
+
+    emailSlider.setPointerCapture(event.pointerId);
+});
+
+emailSlider.addEventListener("pointermove", function(event) {
+    if (!emailDragging || emailScale <= 1) return;
+
+    emailX = event.clientX - emailStartX;
+    emailY = event.clientY - emailStartY;
+
+    emailUpdateImage();
+});
+
+emailSlider.addEventListener("pointerup", function(event) {
+    if (!emailDragging) return;
+
+    emailDragging = false;
+
+    const swipeDistance = event.clientX - emailPointerStartX;
+
+    if (emailScale === 1 && Math.abs(swipeDistance) > 50) {
+        emailChangeSlide(swipeDistance < 0 ? 1 : -1);
+    }
+});
+
+emailSlider.addEventListener("pointercancel", function() {
+    emailDragging = false;
+});
+
+/* FULLSCREEN */
+function emailFullscreen() {
+    const lightbox = document.getElementById("emailLightbox");
+    const fullImage = document.getElementById("emailFullImage");
+
+    fullImage.src = emailImages[emailCurrentSlide].src;
+    lightbox.classList.add("open");
+}
+
+function emailCloseFullscreen() {
+    document.getElementById("emailLightbox")
+        .classList.remove("open");
+}
+
+document.getElementById("emailLightbox")
+    .addEventListener("click", function(event) {
+        if (event.target === this) {
+            emailCloseFullscreen();
+        }
+    });
+
+</script>
 
             <div class="project-card">
                 <div class="photo-placeholder project-image">
