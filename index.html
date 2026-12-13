@@ -541,87 +541,175 @@ footer {
 
 <!-- DATA ENTRY & ORGANIZATION PROJECT -->
 
+<style>
+.project-gallery {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #eee7df;
+    margin-bottom: 20px;
+}
+
+.gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+.gallery-track img {
+    width: 100%;
+    height: 220px;
+    flex: 0 0 100%;
+    object-fit: contain;
+    scroll-snap-align: start;
+    display: block;
+    background: #eee7df;
+    cursor: zoom-in;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(255,255,255,0.9);
+    color: #795b48;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+    z-index: 2;
+}
+
+.gallery-prev {
+    left: 10px;
+}
+
+.gallery-next {
+    right: 10px;
+}
+
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: #eee7df;
+}
+
+.gallery-dot {
+    width: 8px;
+    height: 8px;
+    border: none;
+    border-radius: 50%;
+    background: #c8b5a5;
+    cursor: pointer;
+    padding: 0;
+}
+
+.gallery-dot.active {
+    background: #795b48;
+    width: 20px;
+    border-radius: 10px;
+}
+
+/* IMAGE ZOOM MODAL */
+
+.image-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(25, 20, 17, 0.96);
+    align-items: center;
+    justify-content: center;
+    padding: 55px 20px 65px;
+}
+
+.image-lightbox.open {
+    display: flex;
+}
+
+.lightbox-image {
+    max-width: 95%;
+    max-height: 85%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+    cursor: zoom-in;
+}
+
+.lightbox-controls {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.lightbox-controls button,
+.lightbox-arrow {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.lightbox-close {
+    font-size: 27px !important;
+}
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-prev {
+    left: 15px;
+}
+
+.lightbox-next {
+    right: 15px;
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 18px;
+    color: white;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .gallery-track img {
+        height: 190px;
+    }
+
+    .lightbox-image {
+        max-width: 100%;
+        max-height: 75%;
+    }
+
+    .lightbox-arrow {
+        width: 35px;
+        height: 35px;
+    }
+}
+</style>
+
 <div class="project-card">
-
-    <style>
-        .project-gallery {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-            background: #eee7df;
-            margin-bottom: 20px;
-        }
-
-        .gallery-track {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .gallery-track::-webkit-scrollbar {
-            display: none;
-        }
-
-        .gallery-track img {
-            width: 100%;
-            height: 220px;
-            flex: 0 0 100%;
-            object-fit: contain;
-            scroll-snap-align: start;
-            display: block;
-            background: #eee7df;
-        }
-
-        .gallery-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            border: none;
-            background: rgba(255,255,255,0.9);
-            color: #795b48;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 24px;
-            z-index: 2;
-        }
-
-        .gallery-prev {
-            left: 10px;
-        }
-
-        .gallery-next {
-            right: 10px;
-        }
-
-        .gallery-dots {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px;
-            background: #eee7df;
-        }
-
-        .gallery-dot {
-            width: 8px;
-            height: 8px;
-            border: none;
-            border-radius: 50%;
-            background: #c8b5a5;
-            cursor: pointer;
-            padding: 0;
-        }
-
-        .gallery-dot.active {
-            background: #795b48;
-            width: 20px;
-            border-radius: 10px;
-        }
-    </style>
 
     <!-- PHOTO SLIDER -->
 
@@ -656,15 +744,15 @@ footer {
 
             <button type="button"
                 class="gallery-dot active"
-                aria-label="Photo 1"></button>
+                aria-label="Show photo 1"></button>
 
             <button type="button"
                 class="gallery-dot"
-                aria-label="Photo 2"></button>
+                aria-label="Show photo 2"></button>
 
             <button type="button"
                 class="gallery-dot"
-                aria-label="Photo 3"></button>
+                aria-label="Show photo 3"></button>
 
         </div>
 
@@ -686,29 +774,82 @@ footer {
 
 </div>
 
-<!-- SLIDER FUNCTIONALITY -->
+<!-- IMAGE ENLARGEMENT WINDOW -->
+
+<div class="image-lightbox" aria-hidden="true">
+
+    <div class="lightbox-controls">
+
+        <button type="button"
+            class="zoom-out"
+            aria-label="Zoom out">−</button>
+
+        <button type="button"
+            class="zoom-in"
+            aria-label="Zoom in">+</button>
+
+        <button type="button"
+            class="lightbox-close"
+            aria-label="Close">&times;</button>
+
+    </div>
+
+    <button type="button"
+        class="lightbox-arrow lightbox-prev"
+        aria-label="Previous image">&#8249;</button>
+
+    <img class="lightbox-image"
+         src=""
+         alt="Enlarged project screenshot">
+
+    <button type="button"
+        class="lightbox-arrow lightbox-next"
+        aria-label="Next image">&#8250;</button>
+
+    <div class="lightbox-caption">
+        Click + to zoom in. Use − to zoom out.
+    </div>
+
+</div>
+
+<!-- SLIDER AND ZOOM JAVASCRIPT -->
 
 <script>
-document.querySelectorAll('.project-gallery').forEach(gallery => {
+(function () {
+
+    const gallery = document.querySelector(
+        '.project-gallery'
+    );
+
+    if (!gallery) return;
 
     const track = gallery.querySelector('.gallery-track');
-    const images = track.querySelectorAll('img');
+    const images = Array.from(track.querySelectorAll('img'));
     const dots = gallery.querySelectorAll('.gallery-dot');
 
     const prev = gallery.querySelector('.gallery-prev');
     const next = gallery.querySelector('.gallery-next');
 
+    const lightbox = document.querySelector('.image-lightbox');
+    const lightboxImage = lightbox.querySelector('.lightbox-image');
+
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+    const zoomIn = lightbox.querySelector('.zoom-in');
+    const zoomOut = lightbox.querySelector('.zoom-out');
+
+    const lightboxPrev = lightbox.querySelector('.lightbox-prev');
+    const lightboxNext = lightbox.querySelector('.lightbox-next');
+
     let currentIndex = 0;
+    let zoom = 1;
 
     function updateDots() {
-
         dots.forEach((dot, index) => {
             dot.classList.toggle(
                 'active',
                 index === currentIndex
             );
         });
-
     }
 
     function showImage(index) {
@@ -722,7 +863,55 @@ document.querySelectorAll('.project-gallery').forEach(gallery => {
         });
 
         updateDots();
+    }
 
+    function openLightbox(index) {
+
+        currentIndex = index;
+        zoom = 1;
+
+        lightboxImage.src = images[index].src;
+        lightboxImage.alt = images[index].alt;
+
+        updateZoom();
+
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+
+        document.body.style.overflow = '';
+
+        zoom = 1;
+    }
+
+    function updateZoom() {
+
+        lightboxImage.style.transform =
+            `scale(${zoom})`;
+
+        lightboxImage.style.cursor =
+            zoom > 1 ? 'zoom-out' : 'zoom-in';
+    }
+
+    function changeLightboxImage(index) {
+
+        currentIndex =
+            (index + images.length) % images.length;
+
+        zoom = 1;
+
+        lightboxImage.src = images[currentIndex].src;
+        lightboxImage.alt = images[currentIndex].alt;
+
+        updateZoom();
+        showImage(currentIndex);
     }
 
     next.addEventListener('click', () => {
@@ -739,6 +928,59 @@ document.querySelectorAll('.project-gallery').forEach(gallery => {
         });
     });
 
+    images.forEach((img, index) => {
+        img.addEventListener('click', () => {
+            openLightbox(index);
+        });
+    });
+
+    zoomIn.addEventListener('click', () => {
+        zoom = Math.min(zoom + 0.25, 3);
+        updateZoom();
+    });
+
+    zoomOut.addEventListener('click', () => {
+        zoom = Math.max(zoom - 0.25, 1);
+        updateZoom();
+    });
+
+    lightboxImage.addEventListener('click', () => {
+        zoom = zoom > 1 ? 1 : 2;
+        updateZoom();
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+    lightboxPrev.addEventListener('click', () => {
+        changeLightboxImage(currentIndex - 1);
+    });
+
+    lightboxNext.addEventListener('click', () => {
+        changeLightboxImage(currentIndex + 1);
+    });
+
+    lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', event => {
+
+        if (!lightbox.classList.contains('open')) return;
+
+        if (event.key === 'Escape') closeLightbox();
+
+        if (event.key === 'ArrowRight') {
+            changeLightboxImage(currentIndex + 1);
+        }
+
+        if (event.key === 'ArrowLeft') {
+            changeLightboxImage(currentIndex - 1);
+        }
+
+    });
+
     track.addEventListener('scroll', () => {
 
         currentIndex = Math.round(
@@ -749,7 +991,7 @@ document.querySelectorAll('.project-gallery').forEach(gallery => {
 
     });
 
-});
+})();
 </script>
 
 <!-- END DATA ENTRY PROJECT -->
