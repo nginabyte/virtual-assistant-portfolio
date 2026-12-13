@@ -508,356 +508,526 @@ footer {
             administrative, communication and organizational skills.
         </p>
 
-        <div class="projects-grid">
+        <div class="projects-grid">         
 
-           
-<div class="project-card">
-
-    <!-- EMAIL SCREENSHOT SLIDER -->
-    <div class="email-slider" id="emailSlider">
-
-        <div class="email-slides">
-            <img src="images/email-screenshot-1.png"
-                 class="email-slide active"
-                 alt="Email management screenshot 1">
-
-            <img src="images/email-screenshot-2.png"
-                 class="email-slide"
-                 alt="Email management screenshot 2">
-
-            <img src="images/email-screenshot-3.png"
-                 class="email-slide"
-                 alt="Email management screenshot 3">
-        </div>
-
-        <!-- Previous and next arrows -->
-        <button class="email-arrow email-prev"
-                onclick="emailChangeSlide(-1)">&#10094;</button>
-
-        <button class="email-arrow email-next"
-                onclick="emailChangeSlide(1)">&#10095;</button>
-
-        <!-- Zoom controls -->
-        <div class="email-zoom-controls">
-            <button onclick="emailZoom(1.25)">+</button>
-            <button onclick="emailZoom(0.8)">−</button>
-            <button onclick="emailResetZoom()">Reset</button>
-            <button onclick="emailFullscreen()">⛶</button>
-        </div>
-
-        <!-- Slide indicators -->
-        <div class="email-dots">
-            <button class="email-dot active"
-                    onclick="emailShowSlide(0)"></button>
-            <button class="email-dot"
-                    onclick="emailShowSlide(1)"></button>
-            <button class="email-dot"
-                    onclick="emailShowSlide(2)"></button>
-        </div>
-
-    </div>
-
-    <!-- PROJECT INFORMATION -->
-    <h3>Email Management System</h3>
-
-    <p>
-        Organized a simulated business inbox
-        using Gmail labels, email categories
-        and professional response templates.
-    </p>
-
-    <span class="project-tag">
-        GMAIL · EMAIL MANAGEMENT
-    </span>
-
-</div>
-
-
-<!-- FULLSCREEN VIEWER -->
-<div class="email-lightbox" id="emailLightbox">
-    <button class="email-close"
-            onclick="emailCloseFullscreen()">×</button>
-
-    <img id="emailFullImage" src="" alt="Full-size email screenshot">
-</div>
-
+<!-- EMAIL MANAGEMENT SYSTEM PROJECT -->
 
 <style>
+.email-project-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fffdfa;
+    padding: 15px;
+    margin-bottom: 25px;
+}
 
-/* SLIDER AREA */
-.email-slider {
+/* IMAGE SLIDER */
+
+.email-gallery {
     position: relative;
     width: 100%;
-    height: 220px;
-    background: #eee7df;
     overflow: hidden;
-    border: 1px solid #d7c7b6;
-    touch-action: pan-y;
+    background: #eee7df;
+    margin-bottom: 20px;
 }
 
-.email-slides {
-    width: 100%;
-    height: 100%;
+.email-gallery-track {
     display: flex;
-    justify-content: center;
-    align-items: center;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
 }
 
-.email-slide {
+.email-gallery-track::-webkit-scrollbar {
     display: none;
-    max-width: 100%;
-    max-height: 100%;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    user-select: none;
-    -webkit-user-drag: none;
-    transform: translate(0px, 0px) scale(1);
 }
 
-.email-slide.active {
+.email-gallery-track img {
+    width: 100%;
+    height: 220px;
+    flex: 0 0 100%;
+    object-fit: contain;
+    scroll-snap-align: start;
     display: block;
+    background: #eee7df;
+    cursor: zoom-in;
 }
 
 /* SLIDER ARROWS */
-.email-arrow {
+
+.email-gallery-arrow {
     position: absolute;
-    top: 43%;
+    top: 50%;
     transform: translateY(-50%);
     border: none;
-    border-radius: 50%;
-    width: 32px;
-    height: 32px;
     background: rgba(255,255,255,0.9);
-    color: #806d5c;
-    font-size: 17px;
+    color: #795b48;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
     cursor: pointer;
-    z-index: 3;
+    font-size: 24px;
+    z-index: 2;
 }
 
-.email-prev {
+.email-gallery-prev {
     left: 10px;
 }
 
-.email-next {
+.email-gallery-next {
     right: 10px;
 }
 
-.email-arrow:hover {
-    background: #159eaa;
-    color: white;
-}
+/* SLIDER DOTS */
 
-/* ZOOM BUTTONS */
-.email-zoom-controls {
-    position: absolute;
-    bottom: 28px;
-    right: 10px;
+.email-gallery-dots {
     display: flex;
-    gap: 5px;
-    z-index: 4;
-}
-
-.email-zoom-controls button {
-    border: none;
-    background: rgba(255,255,255,0.95);
-    color: #173653;
-    border-radius: 5px;
-    padding: 5px 9px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.email-zoom-controls button:hover {
-    background: #159eaa;
-    color: white;
-}
-
-/* DOTS */
-.email-dots {
-    position: absolute;
-    bottom: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
+    justify-content: center;
     gap: 8px;
-    z-index: 4;
+    padding: 10px;
+    background: #eee7df;
 }
 
-.email-dot {
+.email-gallery-dot {
     width: 8px;
     height: 8px;
     border: none;
     border-radius: 50%;
-    background: #c5b8aa;
+    background: #c8b5a5;
     cursor: pointer;
+    padding: 0;
 }
 
-.email-dot.active {
-    background: #159eaa;
-    transform: scale(1.2);
+.email-gallery-dot.active {
+    background: #795b48;
+    width: 20px;
+    border-radius: 10px;
 }
 
-/* FULLSCREEN */
+/* PROJECT HEADING */
+
+.email-project-card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: #172e49;
+    margin: 0 0 10px;
+}
+
+/* PROJECT DESCRIPTION */
+
+.email-project-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #715f55;
+    margin: 0 0 15px;
+}
+
+/* PROJECT TAG */
+
+.email-project-tag {
+    display: inline-block;
+    background: #eee7df;
+    color: #795b48;
+    padding: 8px 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* IMAGE LIGHTBOX */
+
 .email-lightbox {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: rgba(10,20,35,0.96);
-    justify-content: center;
+    background: rgba(20,20,20,0.96);
     align-items: center;
+    justify-content: center;
+    padding: 55px 20px 65px;
+    box-sizing: border-box;
 }
 
 .email-lightbox.open {
     display: flex;
 }
 
-.email-lightbox img {
-    max-width: 94%;
-    max-height: 90%;
+.email-lightbox-image {
+    max-width: 95%;
+    max-height: 85%;
     object-fit: contain;
+    transition: transform 0.25s ease;
+    cursor: zoom-in;
 }
 
-.email-close {
+.email-lightbox-controls {
     position: absolute;
     top: 15px;
-    right: 25px;
+    right: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.email-lightbox-controls button,
+.email-lightbox-arrow {
+    background: rgba(255,255,255,0.15);
     color: white;
-    background: none;
-    border: none;
-    font-size: 38px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
     cursor: pointer;
 }
 
+.email-lightbox-close {
+    font-size: 27px !important;
+}
+
+.email-lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.email-lightbox-prev {
+    left: 15px;
+}
+
+.email-lightbox-next {
+    right: 15px;
+}
+
+.email-lightbox-caption {
+    position: absolute;
+    bottom: 18px;
+    color: white;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .email-gallery-track img {
+        height: 190px;
+    }
+
+    .email-lightbox-image {
+        max-width: 100%;
+        max-height: 75%;
+    }
+
+    .email-lightbox-arrow {
+        width: 35px;
+        height: 35px;
+    }
+}
 </style>
 
+<!-- PROJECT CARD -->
+
+<div class="email-project-card">
+
+    <!-- THREE PHOTO SLIDER -->
+
+    <div class="email-gallery">
+
+        <button type="button"
+            class="email-gallery-arrow email-gallery-prev"
+            aria-label="Previous photo">
+            &#8249;
+        </button>
+
+        <div class="email-gallery-track">
+
+            <img src="email-screenshot-1.png"
+                 alt="Email management inbox screenshot">
+
+            <img src="email-screenshot-2.png"
+                 alt="Professional client email reply screenshot">
+
+            <img src="email-screenshot-3.png"
+                 alt="Organized Gmail labels and email categories">
+
+        </div>
+
+        <button type="button"
+            class="email-gallery-arrow email-gallery-next"
+            aria-label="Next photo">
+            &#8250;
+        </button>
+
+        <div class="email-gallery-dots">
+
+            <button type="button"
+                class="email-gallery-dot active"
+                aria-label="Show photo 1"></button>
+
+            <button type="button"
+                class="email-gallery-dot"
+                aria-label="Show photo 2"></button>
+
+            <button type="button"
+                class="email-gallery-dot"
+                aria-label="Show photo 3"></button>
+
+        </div>
+
+    </div>
+
+    <!-- PROJECT DESCRIPTION -->
+
+    <h3>Email Management System</h3>
+
+    <p>
+        Organized a simulated business inbox using Gmail
+        labels, email categories and professional response
+        templates. Managed client correspondence, prioritized
+        incoming messages and maintained clear, timely
+        communication for Apex Digital Consulting.
+    </p>
+
+    <!-- PROJECT TAG -->
+
+    <span class="email-project-tag">
+        GMAIL · EMAIL MANAGEMENT · CLIENT COMMUNICATION
+    </span>
+
+</div>
+
+<!-- IMAGE ENLARGEMENT WINDOW -->
+
+<div class="email-lightbox" aria-hidden="true">
+
+    <div class="email-lightbox-controls">
+
+        <button type="button"
+            class="email-zoom-out"
+            aria-label="Zoom out">−</button>
+
+        <button type="button"
+            class="email-zoom-in"
+            aria-label="Zoom in">+</button>
+
+        <button type="button"
+            class="email-lightbox-close"
+            aria-label="Close">&times;</button>
+
+    </div>
+
+    <button type="button"
+        class="email-lightbox-arrow email-lightbox-prev"
+        aria-label="Previous image">&#8249;</button>
+
+    <img class="email-lightbox-image"
+         src=""
+         alt="Enlarged email management screenshot">
+
+    <button type="button"
+        class="email-lightbox-arrow email-lightbox-next"
+        aria-label="Next image">&#8250;</button>
+
+    <div class="email-lightbox-caption">
+        Click + to zoom in. Use − to zoom out.
+    </div>
+
+</div>
+
+<!-- SLIDER AND ZOOM JAVASCRIPT -->
 
 <script>
+(function () {
 
-let emailCurrentSlide = 0;
-let emailScale = 1;
-let emailX = 0;
-let emailY = 0;
-let emailStartX = 0;
-let emailStartY = 0;
-let emailPointerStartX = 0;
-let emailDragging = false;
+    const card = document.querySelector(
+        '.email-project-card'
+    );
 
-const emailSlider = document.getElementById("emailSlider");
-const emailImages = document.querySelectorAll(".email-slide");
-const emailDots = document.querySelectorAll(".email-dot");
+    if (!card) return;
 
-function emailUpdateImage() {
-    const img = emailImages[emailCurrentSlide];
+    const gallery = card.querySelector('.email-gallery');
+    const track = gallery.querySelector('.email-gallery-track');
+    const images = Array.from(track.querySelectorAll('img'));
+    const dots = gallery.querySelectorAll('.email-gallery-dot');
 
-    img.style.transform =
-        `translate(${emailX}px, ${emailY}px) scale(${emailScale})`;
+    const prev = gallery.querySelector('.email-gallery-prev');
+    const next = gallery.querySelector('.email-gallery-next');
 
-    img.style.cursor = emailScale > 1 ? "grab" : "default";
-}
+    const lightbox = document.querySelector('.email-lightbox');
+    const lightboxImage = lightbox.querySelector('.email-lightbox-image');
 
-function emailResetZoom() {
-    emailScale = 1;
-    emailX = 0;
-    emailY = 0;
-    emailUpdateImage();
-}
+    const closeBtn = lightbox.querySelector('.email-lightbox-close');
+    const zoomIn = lightbox.querySelector('.email-zoom-in');
+    const zoomOut = lightbox.querySelector('.email-zoom-out');
 
-function emailShowSlide(index) {
-    emailCurrentSlide =
-        (index + emailImages.length) % emailImages.length;
+    const lightboxPrev = lightbox.querySelector('.email-lightbox-prev');
+    const lightboxNext = lightbox.querySelector('.email-lightbox-next');
 
-    emailImages.forEach((img, i) => {
-        img.classList.toggle("active", i === emailCurrentSlide);
-    });
+    let currentIndex = 0;
+    let zoom = 1;
 
-    emailDots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === emailCurrentSlide);
-    });
+    function updateDots() {
 
-    emailResetZoom();
-}
+        dots.forEach((dot, i) => {
+            dot.classList.toggle(
+                'active',
+                i === currentIndex
+            );
+        });
 
-function emailChangeSlide(direction) {
-    emailShowSlide(emailCurrentSlide + direction);
-}
-
-function emailZoom(amount) {
-    emailScale = Math.min(4, Math.max(1, emailScale * amount));
-
-    if (emailScale === 1) {
-        emailX = 0;
-        emailY = 0;
     }
 
-    emailUpdateImage();
-}
+    function showImage(index) {
 
-/* MOUSE WHEEL ZOOM */
-emailSlider.addEventListener("wheel", function(event) {
-    event.preventDefault();
-    emailZoom(event.deltaY < 0 ? 1.1 : 0.9);
-}, { passive: false });
+        currentIndex =
+            (index + images.length) % images.length;
 
-/* SWIPING AND DRAGGING */
-emailSlider.addEventListener("pointerdown", function(event) {
-    emailPointerStartX = event.clientX;
-    emailStartX = event.clientX - emailX;
-    emailStartY = event.clientY - emailY;
-    emailDragging = true;
+        track.scrollTo({
+            left: currentIndex * track.clientWidth,
+            behavior: 'smooth'
+        });
 
-    emailSlider.setPointerCapture(event.pointerId);
-});
+        updateDots();
 
-emailSlider.addEventListener("pointermove", function(event) {
-    if (!emailDragging || emailScale <= 1) return;
-
-    emailX = event.clientX - emailStartX;
-    emailY = event.clientY - emailStartY;
-
-    emailUpdateImage();
-});
-
-emailSlider.addEventListener("pointerup", function(event) {
-    if (!emailDragging) return;
-
-    emailDragging = false;
-
-    const swipeDistance = event.clientX - emailPointerStartX;
-
-    if (emailScale === 1 && Math.abs(swipeDistance) > 50) {
-        emailChangeSlide(swipeDistance < 0 ? 1 : -1);
     }
-});
 
-emailSlider.addEventListener("pointercancel", function() {
-    emailDragging = false;
-});
+    function updateZoom() {
 
-/* FULLSCREEN */
-function emailFullscreen() {
-    const lightbox = document.getElementById("emailLightbox");
-    const fullImage = document.getElementById("emailFullImage");
+        lightboxImage.style.transform =
+            `scale(${zoom})`;
 
-    fullImage.src = emailImages[emailCurrentSlide].src;
-    lightbox.classList.add("open");
-}
+        lightboxImage.style.cursor =
+            zoom > 1 ? 'zoom-out' : 'zoom-in';
 
-function emailCloseFullscreen() {
-    document.getElementById("emailLightbox")
-        .classList.remove("open");
-}
+    }
 
-document.getElementById("emailLightbox")
-    .addEventListener("click", function(event) {
-        if (event.target === this) {
-            emailCloseFullscreen();
+    function openLightbox(index) {
+
+        currentIndex = index;
+        zoom = 1;
+
+        lightboxImage.src = images[index].src;
+        lightboxImage.alt = images[index].alt;
+
+        updateZoom();
+
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+
+        document.body.style.overflow = 'hidden';
+
+    }
+
+    function closeLightbox() {
+
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+
+        document.body.style.overflow = '';
+
+        zoom = 1;
+
+    }
+
+    function changeLightboxImage(index) {
+
+        currentIndex =
+            (index + images.length) % images.length;
+
+        zoom = 1;
+
+        lightboxImage.src = images[currentIndex].src;
+        lightboxImage.alt = images[currentIndex].alt;
+
+        updateZoom();
+        showImage(currentIndex);
+
+    }
+
+    next.addEventListener('click', () => {
+        showImage(currentIndex + 1);
+    });
+
+    prev.addEventListener('click', () => {
+        showImage(currentIndex - 1);
+    });
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showImage(index);
+        });
+    });
+
+    images.forEach((img, index) => {
+        img.addEventListener('click', () => {
+            openLightbox(index);
+        });
+    });
+
+    zoomIn.addEventListener('click', () => {
+        zoom = Math.min(zoom + 0.25, 3);
+        updateZoom();
+    });
+
+    zoomOut.addEventListener('click', () => {
+        zoom = Math.max(zoom - 0.25, 1);
+        updateZoom();
+    });
+
+    lightboxImage.addEventListener('click', () => {
+        zoom = zoom > 1 ? 1 : 2;
+        updateZoom();
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+    lightboxPrev.addEventListener('click', () => {
+        changeLightboxImage(currentIndex - 1);
+    });
+
+    lightboxNext.addEventListener('click', () => {
+        changeLightboxImage(currentIndex + 1);
+    });
+
+    lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) {
+            closeLightbox();
         }
     });
 
+    track.addEventListener('scroll', () => {
+
+        currentIndex = Math.round(
+            track.scrollLeft / track.clientWidth
+        );
+
+        updateDots();
+
+    });
+
+    document.addEventListener('keydown', event => {
+
+        if (!lightbox.classList.contains('open')) return;
+
+        if (event.key === 'Escape') {
+            closeLightbox();
+        }
+
+        if (event.key === 'ArrowRight') {
+            changeLightboxImage(currentIndex + 1);
+        }
+
+        if (event.key === 'ArrowLeft') {
+            changeLightboxImage(currentIndex - 1);
+        }
+
+    });
+
+})();
 </script>
+
+<!-- END EMAIL MANAGEMENT PROJECT -->
 
             <div class="project-card">
                 <div class="photo-placeholder project-image">
