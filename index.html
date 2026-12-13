@@ -996,32 +996,219 @@ footer {
 
 <!-- END DATA ENTRY PROJECT -->
             
-<div class="project-image">
-    <img
-        src="task-calendar.png"
-        alt="Professional Google Calendar and Task Coordination Dashboard"
-        style="width:100%; height:220px; object-fit:contain; cursor:zoom-in;"
-        onclick="window.open(this.src, '_blank')"
-    >
+<!-- TASK & CALENDAR COORDINATION PROJECT -->
+
+<style>
+.task-calendar-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fffdfa;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+/* IMAGE CONTAINER */
+
+.task-calendar-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #eee7df;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-calendar-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+/* PROJECT HEADING */
+
+.task-calendar-card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: #172e49;
+    margin: 0 0 10px;
+}
+
+/* PROJECT DESCRIPTION */
+
+.task-calendar-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #715f55;
+    margin: 0 0 15px;
+}
+
+/* PROJECT TAG */
+
+.task-calendar-tag {
+    display: inline-block;
+    background: #eee7df;
+    color: #795b48;
+    padding: 8px 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* IMAGE ZOOM WINDOW */
+
+.task-calendar-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(20, 20, 20, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.task-calendar-lightbox.active {
+    display: flex;
+}
+
+.task-calendar-lightbox img {
+    max-width: 95%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.task-calendar-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .task-calendar-image {
+        height: 190px;
+    }
+
+    .task-calendar-card h3 {
+        font-size: 21px;
+    }
+}
+</style>
+
+<!-- PROJECT CARD -->
+
+<div class="task-calendar-card">
+
+    <!-- PROJECT SCREENSHOT -->
+
+    <div class="task-calendar-image">
+
+        <img
+            src="task-calendar.png"
+            alt="Professional Google Calendar weekly scheduling and task management dashboard"
+            onclick="openTaskCalendar()"
+        >
+
+    </div>
+
+    <!-- PROJECT TITLE -->
+
+    <h3>Task & Calendar Coordination</h3>
+
+    <!-- PROJECT DESCRIPTION -->
+
+    <p>
+        Managed a simulated professional weekly schedule
+        involving client meetings, project deadlines,
+        reminders, task prioritization and follow-ups.
+        Organized calendar events and maintained detailed
+        notes to support efficient business operations.
+    </p>
+
+    <!-- PROJECT CATEGORY -->
+
+    <span class="task-calendar-tag">
+        GOOGLE CALENDAR · TASK MANAGEMENT · SCHEDULING
+    </span>
+
 </div>
 
-<h3>Task & Calendar Coordination</h3>
+<!-- ENLARGED IMAGE WINDOW -->
 
-<p>
-    Managed a simulated professional weekly schedule
-    involving client meetings, project deadlines,
-    reminders, task prioritization and follow-ups.
-    Organized calendar events and maintained clear
-    notes to support efficient business operations.
-</p>
+<div
+    class="task-calendar-lightbox"
+    id="taskCalendarLightbox"
+    onclick="closeTaskCalendar(event)"
+>
 
-<span class="project-tag">
-    GOOGLE CALENDAR · TASK MANAGEMENT · SCHEDULING
-</span>
-            </div>
-        </div>
-    </div>
-</section>
+    <button
+        class="task-calendar-close"
+        onclick="closeTaskCalendar()"
+        aria-label="Close image"
+    >
+        &times;
+    </button>
+
+    <img
+        src="task-calendar.png"
+        alt="Enlarged Task and Calendar Coordination screenshot"
+    >
+
+</div>
+
+<!-- IMAGE ZOOM FUNCTIONALITY -->
+
+<script>
+
+function openTaskCalendar() {
+
+    document
+        .getElementById("taskCalendarLightbox")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function closeTaskCalendar(event) {
+
+    if (
+        event &&
+        event.target.tagName === "IMG"
+    ) {
+        return;
+    }
+
+    document
+        .getElementById("taskCalendarLightbox")
+        .classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeTaskCalendar();
+    }
+
+});
+
+</script>
+
+<!-- END TASK & CALENDAR COORDINATION PROJECT -->
 
 <!-- TOOLS AND SKILLS -->
 <section class="tools-section">
