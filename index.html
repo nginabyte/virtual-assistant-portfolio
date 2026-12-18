@@ -1841,35 +1841,38 @@ document.addEventListener("keydown", function(event) {
 
 <div style="clear: both; width: 80%;"></div>
 
-<!-- START FULL WIDTH CONTACT SECTION -->
+
+<!-- FULL WIDTH CONTACT SECTION -->
 
 <section class="contact-section" id="contact"
-    style="
-        width: 100vw;
-        min-height: 75vh;
-        box-sizing: border-box;
-        position: relative;
-        left: 50%;
-        margin-left: -50vw;
-        float: none;
-        clear: both;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 80px 20px;
-        text-align: center;
-        background-color: #8f7664;
-    ">
+style="
+    width: 100vw !important;
+    max-width: none !important;
+    min-height: 75vh;
+    box-sizing: border-box;
+    position: relative;
+    left: auto;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0;
+    float: none;
+    clear: both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #8f7664;
+">
 
     <div class="container"
-        style="
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            float: none;
-            text-align: center;
-            box-sizing: border-box;
-        ">
+    style="
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        float: none;
+        text-align: center;
+        box-sizing: border-box;
+    ">
 
         <div class="eyebrow">Get In Touch</div>
 
@@ -1897,28 +1900,33 @@ document.addEventListener("keydown", function(event) {
     </div>
 </section>
 
-<!-- END CONTACT SECTION -->
 
-
-<!-- START FULL WIDTH FOOTER -->
+<!-- FULL WIDTH FOOTER -->
 
 <footer style="
-    width: 100vw;
+    width: 100vw !important;
+    max-width: none !important;
     box-sizing: border-box;
     position: relative;
-    left: 50%;
-    margin-left: -50vw;
+    left: auto;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0;
     clear: both;
     float: none;
     display: block;
     padding: 25px 15px;
-    margin-top: 0;
     text-align: center;
 ">
+
     © 2026 Virtual Assistant Portfolio. All Rights Reserved.
+
 </footer>
 
-<!-- END FOOTER -->
+<style>
+html, body {
+    overflow-x: hidden;
+}
+</style>
 
 </body>
 </html>
