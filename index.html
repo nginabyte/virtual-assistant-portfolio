@@ -1841,19 +1841,24 @@ document.addEventListener("keydown", function(event) {
 
 <div style="clear: both; width: 80%;"></div>
 
+
 <!-- START FULL WIDTH CONTACT SECTION -->
 
 <section class="contact-section" id="contact"
     style="
-        width: 100%;
-        max-width: 100%;
+        width: 100vw;
+        min-height: 75vh;
         box-sizing: border-box;
+        position: relative;
+        left: 50%;
+        margin-left: -50vw;
         float: none;
         clear: both;
-        margin: 0;
-        padding: 85px 20px 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
         text-align: center;
-        display: block;
     ">
 
     <div class="container"
@@ -1882,7 +1887,9 @@ document.addEventListener("keydown", function(event) {
         </a>
 
         <p style="margin-top:25px;">
-            wairimungina8@gmail.com
+            <a href="mailto:wairimungina8@gmail.com">
+                wairimungina8@gmail.com
+            </a>
         </p>
 
         <p>Kenya</p>
@@ -1892,17 +1899,26 @@ document.addEventListener("keydown", function(event) {
 
 <!-- END CONTACT SECTION -->
 
+
+<!-- START FULL WIDTH FOOTER -->
+
 <footer style="
-    width: 100%;
-    max-width: 100%;
+    width: 100vw;
     box-sizing: border-box;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
     clear: both;
     float: none;
-    margin: 0;
+    display: block;
+    padding: 25px 15px;
+    margin-top: 0;
     text-align: center;
 ">
     © 2026 Virtual Assistant Portfolio. All Rights Reserved.
 </footer>
+
+<!-- END FOOTER -->
 
 </body>
 </html>
